@@ -1,12 +1,5 @@
-# Build artifacts (but keep the final deployment JAR)
-backend/target/classes/
-backend/target/generated-sources/
-backend/target/maven-archiver/
-backend/target/maven-status/
-backend/target/surefire-reports/
-backend/target/test-classes/
-backend/target/placement-backend-1.0.0.jar
-backend/target/*.jar.lastUpdated
+# Build artifacts (build the JAR with `mvn clean package`, don't commit it)
+backend/target/
 
 # Agent working files
 .agents_tmp/
@@ -60,6 +53,3 @@ TEST_CASES_DETAILED.xlsx
 dist/
 build/
 out/
-
-# Allow deployment JAR
-!backend/target/placement-backend-1.0.0-jar-with-dependencies.jar

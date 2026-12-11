@@ -23,7 +23,7 @@ Repository notes for AI agents working on this project.
 - **Security**: `/api/forgot-password` never returns the reset token in the HTTP response (it's only logged server-side for local dev). `Authorization: Bearer <token>` is required for protected endpoints via `requireAuth`.
 - **Eligibility**: `getEligibleCompanies(cgpa, skills)` filters by BOTH required CGPA (`c.required_cgpa <= cgpa`) AND every required skill level. The `/api/eligibility/check` and `/api/eligible` branches must agree.
 - **Frontend↔backend API paths** are aligned; companies PUT/DELETE use `/api/companies/{id}`.
-- **Gitignore**: `backend/target/` is ignored except the deployment fat-jar; `.agents_tmp/` is ignored.
+- **Gitignore**: `backend/target/` is fully ignored (build the fat-jar with `mvn clean package`); `.agents_tmp/` is ignored.
 
 ## Test classes
 - Real unit/integration (H2 in-memory, MODE=MySQL): `RegistrationTest`, `ProfileManagementTest`, `EndToEndWorkflowTest`, `DatabaseIntegrationTest`, `AuthenticationUnitTest`, `AuthorizationTest`, `EligibilityCheckTest`, `AppTest` (static helpers), model tests.
